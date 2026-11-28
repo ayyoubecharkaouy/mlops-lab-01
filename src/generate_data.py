@@ -185,7 +185,7 @@ def main(n: int = 1200, seed: int = 42) -> None:
     """
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-
+    # Generation de data utilisant 'generate_churn_dataset'
     df = generate_churn_dataset(n=n, seed=seed)
     df.to_csv(RAW_PATH, index=False)
 

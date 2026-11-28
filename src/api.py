@@ -266,7 +266,6 @@ def predict(req: PredictRequest) -> dict[str, Any]:
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
-
     # Normalisation minimale côté API (cohérente avec le prétraitement)
     features = {
         "tenure_months": req.tenure_months,
@@ -291,9 +290,13 @@ def predict(req: PredictRequest) -> dict[str, Any]:
         ) from exc
     latency_ms = (time.perf_counter() - start) * 1000.0
 
+    default_request_id = -1
+    if req.request_id is not None:
+        default_request_id = req.request_id
+
 
     out: dict[str, Any] = {
-        "request_id": req.request_id,
+        "request_id": default_request_id,
         "model_version": model_name,
         "prediction": pred,
         "probability": round(proba, 6),
